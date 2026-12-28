@@ -20,8 +20,9 @@ namespace ServiceBricks.Notification
         /// <param name="apiOptions"></param>
         public NotifyMessageApiController(
             INotifyMessageApiService notifyMessageApiService,
-            IOptions<ApiOptions> apiOptions)
-            : base(notifyMessageApiService, apiOptions)
+            IOptions<ApiOptions> apiOptions,
+            IBusinessRuleService businessRuleService)
+            : base(notifyMessageApiService, apiOptions, businessRuleService)
         {
             _notifyMessageApiService = notifyMessageApiService;
         }

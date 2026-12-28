@@ -5,9 +5,11 @@ namespace WebApp
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
-            CreateHostBuilder(args).Build().Run();
+            var build = CreateHostBuilder(args).Build();
+            await build.Services.StartServiceBricksAsync();
+            await build.RunAsync();
         }
 
         public static IHostBuilder CreateHostBuilder(string[] args)
@@ -27,7 +29,7 @@ namespace WebApp
                 })
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
-                    webBuilder.UseStartup<StartupSqlServer>();
+                    webBuilder.UseStartup<StartupInMemory>();
                 });
         }
     }

@@ -1,3 +1,8 @@
+# 1.5.0-c
+- Upgrade
+- Fix for Cosmos
+- Fix for NotifyMessageDto mapping
+
 # 1.4.0
 - Rollup Release
 

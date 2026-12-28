@@ -155,13 +155,13 @@ namespace ServiceBricks.Xunit
         public override IApiController<NotifyMessageDto> GetController(IServiceProvider serviceProvider)
         {
             var options = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = false });
-            return new NotifyMessageApiController(serviceProvider.GetRequiredService<INotifyMessageApiService>(), options);
+            return new NotifyMessageApiController(serviceProvider.GetRequiredService<INotifyMessageApiService>(), options, serviceProvider.GetRequiredService<IBusinessRuleService>());
         }
 
         public override IApiController<NotifyMessageDto> GetControllerReturnResponse(IServiceProvider serviceProvider)
         {
             var options = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = true });
-            return new NotifyMessageApiController(serviceProvider.GetRequiredService<INotifyMessageApiService>(), options);
+            return new NotifyMessageApiController(serviceProvider.GetRequiredService<INotifyMessageApiService>(), options, serviceProvider.GetRequiredService<IBusinessRuleService>());
         }
 
         public override IApiClient<NotifyMessageDto> GetClient(IServiceProvider serviceProvider)

@@ -16,9 +16,28 @@ namespace ServiceBricks.Xunit
             SystemManager = ServiceBricksSystemManager.GetSystemManager(typeof(StartupInMemory));
         }
 
+#pragma warning disable xUnit1013 // Public method should be marked as test
+        public virtual async Task StartTestAsync()
+#pragma warning restore xUnit1013 // Public method should be marked as test
+        {
+            // Start ServiceBricks Async
+            if (SystemManager == null || SystemManager.ServiceProvider == null)
+                throw new ArgumentNullException(nameof(SystemManager));
+            await SystemManager.StartServiceBricksAsync(TestContext.Current.CancellationToken);
+        }
+
+#pragma warning disable xUnit1013 // Public method should be marked as test
+        public virtual async Task StopTestAsync()
+#pragma warning restore xUnit1013 // Public method should be marked as test
+        {
+        }
+
         [Fact]
         public virtual async Task NotificationSendTaskQueueWorkTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
             var taskQueue = SystemManager.ServiceProvider.GetRequiredService<ITaskQueue>();
 
@@ -31,11 +50,11 @@ namespace ServiceBricks.Xunit
                 ToAddress = "test@servicebricks.com"
             };
 
-            var respcreate = await apiservice.CreateAsync(startdto);
+            var respcreate = await apiservice.CreateAsync(startdto, TestContext.Current.CancellationToken);
             Assert.True(respcreate.Success);
             Assert.True(respcreate.Item != null);
 
-            var respg = await apiservice.GetAsync(respcreate.Item.StorageKey);
+            var respg = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
             Assert.True(respg.Success);
             Assert.True(respg.Item != null);
 
@@ -46,19 +65,25 @@ namespace ServiceBricks.Xunit
             cts.CancelAfter(5000);
             while (!cts.Token.IsCancellationRequested)
             {
-                var respTest = await apiservice.GetAsync(respcreate.Item.StorageKey);
+                var respTest = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
                 if (respTest.Item.IsComplete)
                     break;
             }
 
-            respg = await apiservice.GetAsync(respcreate.Item.StorageKey);
+            respg = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
 
             Assert.True(respg.Item.IsComplete);
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task NotificationSendTaskTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
             var taskQueue = SystemManager.ServiceProvider.GetRequiredService<ITaskQueue>();
 
@@ -71,11 +96,11 @@ namespace ServiceBricks.Xunit
                 ToAddress = "test@servicebricks.com"
             };
 
-            var respcreate = await apiservice.CreateAsync(startdto);
+            var respcreate = await apiservice.CreateAsync(startdto, TestContext.Current.CancellationToken);
             Assert.True(respcreate.Success);
             Assert.True(respcreate.Item != null);
 
-            var respg = await apiservice.GetAsync(respcreate.Item.StorageKey);
+            var respg = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
             Assert.True(respg.Success);
             Assert.True(respg.Item != null);
 
@@ -88,19 +113,25 @@ namespace ServiceBricks.Xunit
             cts.CancelAfter(5000);
             while (!cts.Token.IsCancellationRequested)
             {
-                var respTest = await apiservice.GetAsync(respcreate.Item.StorageKey);
+                var respTest = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
                 if (respTest.Item.IsComplete)
                     break;
             }
 
-            respg = await apiservice.GetAsync(respcreate.Item.StorageKey);
+            respg = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
 
             Assert.True(respg.Item.IsComplete);
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task NotificationSendTimerTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
             var taskQueue = SystemManager.ServiceProvider.GetRequiredService<ITaskQueue>();
 
@@ -113,11 +144,11 @@ namespace ServiceBricks.Xunit
                 ToAddress = "test@servicebricks.com"
             };
 
-            var respcreate = await apiservice.CreateAsync(startdto);
+            var respcreate = await apiservice.CreateAsync(startdto, TestContext.Current.CancellationToken);
             Assert.True(respcreate.Success);
             Assert.True(respcreate.Item != null);
 
-            var respg = await apiservice.GetAsync(respcreate.Item.StorageKey);
+            var respg = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
             Assert.True(respg.Success);
             Assert.True(respg.Item != null);
 
@@ -134,21 +165,27 @@ namespace ServiceBricks.Xunit
 
             while (!cts.IsCancellationRequested)
             {
-                var respTest = await apiservice.GetAsync(respcreate.Item.StorageKey);
+                var respTest = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
                 if (respTest.Item.IsComplete)
                     break;
             }
 
             await timer.StopAsync(CancellationToken.None);
 
-            respg = await apiservice.GetAsync(respcreate.Item.StorageKey);
+            respg = await apiservice.GetAsync(respcreate.Item.StorageKey, TestContext.Current.CancellationToken);
 
             Assert.True(respg.Item.IsComplete);
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task ExampleEmailProviderTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
 
             ExampleEmailProvider provider = new ExampleEmailProvider(loggerFactory);
@@ -161,11 +198,17 @@ namespace ServiceBricks.Xunit
                 CcAddress = "test3@servicebricks.com,test4@servicebricks.com",
                 BccAddress = "test5@servicebricks.com,test6@servicebricks.com",
             });
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task ExampleSmsProviderTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
 
             ExampleSmsProvider provider = new ExampleSmsProvider(loggerFactory);
@@ -175,11 +218,17 @@ namespace ServiceBricks.Xunit
                 Body = "test",
                 ToAddress = "1234567890",
             });
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task SendNotificationProcessTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
             var businessRuleService = SystemManager.ServiceProvider.GetRequiredService<IBusinessRuleService>();
 
@@ -196,24 +245,34 @@ namespace ServiceBricks.Xunit
                 SenderType = SenderType.Email_TEXT
             });
 
-            var resp = await businessRuleService.ExecuteProcessAsync(process);
+            var resp = await businessRuleService.ExecuteProcessAsync(process, TestContext.Current.CancellationToken);
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
-        public virtual Task AddNotificationTests()
+        public virtual async Task AddNotificationTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             IServiceCollection services = new ServiceCollection();
             var config = new ConfigurationBuilder().Build();
 
             services.AddServiceBricks(config);
             services.AddServiceBricksNotification(config);
 
-            return Task.CompletedTask;
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task CreateApplicationEmailRuleTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             CreateApplicationEmailRule rule = new CreateApplicationEmailRule(
                 SystemManager.ServiceProvider.GetRequiredService<INotifyMessageApiService>(),
                 SystemManager.ServiceProvider.GetRequiredService<IMapper>(),
@@ -235,11 +294,17 @@ namespace ServiceBricks.Xunit
             rule.ExecuteRule(context);
 
             await rule.ExecuteRuleAsync(context);
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
         public virtual async Task CreateApplicationSmsRuleTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             CreateApplicationSmsRule rule = new CreateApplicationSmsRule(
                 SystemManager.ServiceProvider.GetRequiredService<INotifyMessageApiService>(),
                 SystemManager.ServiceProvider.GetRequiredService<IMapper>(),
@@ -255,6 +320,9 @@ namespace ServiceBricks.Xunit
             rule.ExecuteRule(context);
 
             await rule.ExecuteRuleAsync(context);
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]
@@ -306,6 +374,9 @@ namespace ServiceBricks.Xunit
         [Fact]
         public virtual async Task SmtpEmailProviderTests()
         {
+            // Always call to start testing
+            await StartTestAsync();
+
             var loggerFactory = SystemManager.ServiceProvider.GetRequiredService<ILoggerFactory>();
 
             var options = new OptionsWrapper<SmtpOptions>(new SmtpOptions()
@@ -331,6 +402,9 @@ namespace ServiceBricks.Xunit
                 Priority = "high",
                 IsHtml = true,
             });
+
+            // Always call to stop testing
+            await StopTestAsync();
         }
 
         [Fact]

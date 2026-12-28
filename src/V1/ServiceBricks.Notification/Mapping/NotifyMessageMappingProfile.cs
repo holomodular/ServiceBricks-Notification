@@ -21,7 +21,7 @@
                     d.FromAddress = s.FromAddress;
                     d.FutureProcessDate = s.FutureProcessDate;
                     d.IsComplete = s.IsComplete;
-                    d.IsError = s.IsComplete;
+                    d.IsError = s.IsError;
                     d.IsHtml = s.IsHtml;
                     d.IsProcessing = s.IsProcessing;
                     d.Priority = s.Priority;

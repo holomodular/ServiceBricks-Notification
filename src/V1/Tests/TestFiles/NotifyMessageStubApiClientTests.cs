@@ -37,7 +37,8 @@ namespace ServiceBricks.Xunit
 
             var apioptions = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = false });
             var apiservice = serviceProvider.GetRequiredService<INotifyMessageApiService>();
-            var controller = new NotifyMessageApiController(apiservice, apioptions);
+            var businessRuleService = serviceProvider.GetRequiredService<IBusinessRuleService>();
+            var controller = new NotifyMessageApiController(apiservice, apioptions, businessRuleService);
             var handler = new ApiClientTests.CustomGenericHttpClientHandler<NotifyMessageDto>(controller);
             var clientHandlerFactory = new NotifyMessageHttpClientFactory(handler);
             return new NotifyMessageApiClient(
@@ -62,7 +63,8 @@ namespace ServiceBricks.Xunit
 
             var apioptions = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = true });
             var apiservice = serviceProvider.GetRequiredService<INotifyMessageApiService>();
-            var controller = new NotifyMessageApiController(apiservice, apioptions);
+            var businessRuleService = serviceProvider.GetRequiredService<IBusinessRuleService>();
+            var controller = new NotifyMessageApiController(apiservice, apioptions, businessRuleService);
             var handler = new ApiClientTests.CustomGenericHttpClientHandler<NotifyMessageDto>(controller);
             var clientHandlerFactory = new NotifyMessageHttpClientFactory(handler);
             return new NotifyMessageApiClient(
