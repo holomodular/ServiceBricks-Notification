@@ -24,8 +24,8 @@ namespace ServiceBricks.Notification.MongoDb
             ModuleRegistry.Instance.Register(NotificationMongoDbModule.Instance);
 
             // AI: Add module business rules
-            NotificationMongoDbModuleAddRule.Register(BusinessRuleRegistry.Instance);
             MongoDbGuidSerializerStandardRule.Register(BusinessRuleRegistry.Instance);
+            NotificationMongoDbModuleAddRule.Register(BusinessRuleRegistry.Instance);            
             ModuleSetStartedRule<NotificationMongoDbModule>.Register(BusinessRuleRegistry.Instance);
 
             return services;

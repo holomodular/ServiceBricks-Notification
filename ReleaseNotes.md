@@ -1,3 +1,7 @@
+# 1.5.0-e
+- Upgrade
+- Fixes for ordering ServiceCollectionExtensions
+
 # 1.5.0-c
 - Upgrade
 - Fix for Cosmos

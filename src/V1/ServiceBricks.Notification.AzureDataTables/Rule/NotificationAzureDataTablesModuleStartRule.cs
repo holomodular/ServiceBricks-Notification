@@ -24,7 +24,7 @@ namespace ServiceBricks.Notification.AzureDataTables
         public static void Register(IBusinessRuleRegistry registry)
         {
             registry.Register(
-                typeof(ModuleStartEvent<NotificationModule>),
+                typeof(ModuleStartEvent<NotificationAzureDataTablesModule>),
                 typeof(NotificationAzureDataTablesModuleStartRule));
         }
 
@@ -34,7 +34,7 @@ namespace ServiceBricks.Notification.AzureDataTables
         public static void UnRegister(IBusinessRuleRegistry registry)
         {
             registry.UnRegister(
-                typeof(ModuleStartEvent<NotificationModule>),
+                typeof(ModuleStartEvent<NotificationAzureDataTablesModule>),
                 typeof(NotificationAzureDataTablesModuleStartRule));
         }
 
@@ -53,7 +53,7 @@ namespace ServiceBricks.Notification.AzureDataTables
                 response.AddMessage(ResponseMessage.CreateError(LocalizationResource.PARAMETER_MISSING, "context"));
                 return response;
             }
-            var e = context.Object as ModuleStartEvent<NotificationModule>;
+            var e = context.Object as ModuleStartEvent<NotificationAzureDataTablesModule>;
             if (e == null || e.DomainObject == null || e.ApplicationBuilder == null)
             {
                 response.AddMessage(ResponseMessage.CreateError(LocalizationResource.PARAMETER_MISSING, "context"));

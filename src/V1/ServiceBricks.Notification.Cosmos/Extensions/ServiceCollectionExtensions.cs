@@ -29,7 +29,11 @@ namespace ServiceBricks.Notification.Cosmos
 
             // AI: Add module business rules
             NotificationCosmosModuleAddRule.Register(BusinessRuleRegistry.Instance);
+
+            // AI: Async creation should use parent module, in case of parent module rules
             EntityFrameworkCoreDatabaseEnsureCreatedAsyncRule<NotificationModule, NotificationCosmosContext>.Register(BusinessRuleRegistry.Instance);
+
+            // AI: Set the module started async
             ModuleSetStartedAsyncRule<NotificationCosmosModule>.Register(BusinessRuleRegistry.Instance);            
 
             return services;

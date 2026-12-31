@@ -15,7 +15,9 @@ namespace ServiceBricks.Notification
 
             // AI: Add module business rules
             NotificationModuleAddRule.Register(BusinessRuleRegistry.Instance);
-            ModuleSetStartedRule<NotificationModule>.Register(BusinessRuleRegistry.Instance);
+
+            // AI: Set the module started async
+            ModuleSetStartedAsyncRule<NotificationModule>.Register(BusinessRuleRegistry.Instance);
 
             return services;
         }       
