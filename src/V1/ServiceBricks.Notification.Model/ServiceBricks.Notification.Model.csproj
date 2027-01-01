@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<Version>1.5.0-e</Version>
+		<Version>1.5.0-f</Version>
 		<Description>The open source microservices platform. Visit https://ServiceBricks.com to learn more.</Description>
 		<PackageId>ServiceBricks.Notification.Model</PackageId>
 		<Title>ServiceBricks.Notification.Model</Title>
@@ -30,6 +30,6 @@
 		<None Include="..\..\..\Icon.png" Pack="True" PackagePath="\" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="ServiceBricks" Version="1.5.0-e" />
+		<PackageReference Include="ServiceBricks" Version="1.5.0-f" />
 	</ItemGroup>	
 </Project>
