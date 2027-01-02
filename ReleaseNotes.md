@@ -1,3 +1,6 @@
+# 1.5.0
+- Official release
+
 # 1.5.0-f
 - Upgrade
 

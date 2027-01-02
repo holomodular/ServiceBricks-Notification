@@ -14,8 +14,8 @@
     <Compile Include="..\TestFiles\NotifyMessageTestManager.cs" Link="NotifyMessageTestManager.cs" />
   </ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="ServiceBricks.Xunit" Version="1.5.0-f" />
-		<PackageReference Include="ServiceBricks.Cache.Microservice" Version="1.5.0-f" />
+		<PackageReference Include="ServiceBricks.Xunit" Version="1.5.0" />
+		<PackageReference Include="ServiceBricks.Cache.Microservice" Version="1.5.0" />
 	</ItemGroup>
 
 	<ItemGroup>
